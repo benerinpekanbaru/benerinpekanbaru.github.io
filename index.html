@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Benerin – Spesialis servis iPhone dan MacBook di Pekanbaru. Teknisi berpengalaman, chip-level repair, garansi service 30 hari, antar-jemput tersedia.">
+<title>Benerin – Servis iPhone & MacBook Pekanbaru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1f44;
+    --blue: #2563eb;
+    --blue-light: #3b82f6;
+    --blue-dim: #1e3a6e;
+    --white: #ffffff;
+    --off-white: #f0f4ff;
+    --gray: #94a3b8;
+    --dark: #0d1117;
+    --card-bg: #111827;
+    --card-border: #1e2d45;
+    --text-muted: #8899aa;
+    --green: #22c55e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #60a5fa, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-cta {
+    background: var(--blue);
+    color: var(--white);
+    padding: 0.45rem 1.1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--blue-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 1.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 20%, rgba(37,99,235,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(37,99,235,0.15);
+    border: 1px solid rgba(37,99,235,0.35);
+    color: #93c5fd;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 0.9rem;
+    border-radius: 99px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge span { color: var(--green); font-size: 0.7rem; }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    max-width: 760px;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 2.25rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #25d366;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 10px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--blue-light); background: rgba(37,99,235,0.08); }
+
+  .hero-trust {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .trust-item svg { color: var(--green); flex-shrink: 0; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 5rem 1.5rem; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #60a5fa;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    line-height: 1.7;
+  }
+  .centered { text-align: center; }
+  .centered .section-sub { margin: 0 auto; }
+
+  .container { max-width: 1080px; margin: 0 auto; }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 1.6rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    background: rgba(37,99,235,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .service-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .service-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+  .chip-badge {
+    display: inline-block;
+    margin-top: 0.7rem;
+    background: rgba(37,99,235,0.2);
+    color: #93c5fd;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── WHY ── */
+  .why-section { background: var(--card-bg); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .why-item { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .why-num {
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #60a5fa, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .why-item h3 { font-size: 0.95rem; font-weight: 700; }
+  .why-item p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── GUARANTEE ── */
+  .guarantee-box {
+    margin-top: 3rem;
+    background: rgba(37,99,235,0.08);
+    border: 1px solid rgba(37,99,235,0.3);
+    border-radius: 16px;
+    padding: 2rem 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .guarantee-icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .guarantee-box h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.35rem; }
+  .guarantee-box p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d2147 100%);
+    border-top: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-section p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .contact-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-card h4 { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+  .contact-card p, .contact-card a { font-size: 0.9rem; color: var(--white); font-weight: 500; line-height: 1.5; }
+  .contact-card a:hover { color: #60a5fa; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid var(--card-border);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* ── FLOATING WA ── */
+  .wa-float {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 999;
+    background: #25d366;
+    color: #fff;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-size: 1.6rem;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { min-height: 100svh; padding-top: 4rem; }
+    .guarantee-box { flex-direction: column; }
+    .hero-actions { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  }
+
+  /* WA SVG icon */
+  .wa-svg { width: 28px; height: 28px; fill: #fff; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Benerin</span>
+  <a href="https://wa.me/6285121575937?text=Halo%20Benerin%2C%20saya%20ingin%20tanya%20soal%20servis%20iPhone%2FMacBook" class="nav-cta">Chat WhatsApp</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span>●</span> Buka Senin–Minggu · 09.00–23.00 WIB
+  </div>
+  <h1>iPhone atau MacBook-mu rusak?<br><em>Benerin</em> aja.</h1>
+  <p class="hero-sub">Spesialis servis iPhone & MacBook di Pekanbaru. Teknisi berpengalaman, peralatan profesional, garansi service 30 hari.</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/6285121575937?text=Halo%20Benerin%2C%20saya%20ingin%20tanya%20soal%20servis%20iPhone%2FMacBook" class="btn-primary">
+      <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.855L.057 23.522a.5.5 0 0 0 .609.627l5.823-1.527A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.944 9.944 0 0 1-5.072-1.387l-.364-.215-3.77.989 1.006-3.668-.236-.376A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Chat WhatsApp Sekarang
+    </a>
+    <a href="#layanan" class="btn-secondary">
+      Lihat Layanan ↓
+    </a>
+  </div>
+  <div class="hero-trust">
+    <span class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+      Garansi Service 30 Hari
+    </span>
+    <span class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+      Antar-jemput Tersedia
+    </span>
+    <span class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+      Chip-Level Repair
+    </span>
+    <span class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+      Buka Setiap Hari
+    </span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="layanan">
+  <div class="container">
+    <p class="section-label centered">Layanan Kami</p>
+    <h2 class="section-title centered">Apa yang bisa kami perbaiki?</h2>
+    <p class="section-sub centered">Dari kerusakan ringan sampai kerusakan board-level yang kompleks — kami tangani semuanya.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Ganti Layar iPhone</h3>
+        <p>Layar retak, tidak responsif, atau bergaris? Kami ganti dengan part berkualitas dan proses yang rapi.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔋</div>
+        <h3>Ganti Baterai iPhone</h3>
+        <p>Baterai cepat habis, drop mendadak, atau iPhone mati sendiri? Solusinya: ganti baterai dengan part garansi.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Servis MacBook</h3>
+        <p>Software lambat, keyboard rusak, charging bermasalah, hingga upgrade SSD dan RAM — kami siap tangani.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔬</div>
+        <h3>Board-Level / Chip-Level Repair</h3>
+        <p>iPhone atau MacBook mati total? Kami memiliki peralatan mikroskop profesional untuk perbaikan di tingkat komponen.</p>
+        <span class="chip-badge">Keahlian Langka</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section">
+  <div class="container">
+    <p class="section-label">Kenapa Benerin?</p>
+    <h2 class="section-title">Bukan sekadar tukang servis biasa.</h2>
+    <p class="section-sub">Kami investasi di peralatan dan keahlian yang tidak semua tempat service punya — supaya iPhone dan MacBook-mu benar-benar pulih.</p>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <h3>Peralatan Profesional</h3>
+        <p>Menggunakan mikroskop stereo dan alat solder presisi untuk pekerjaan chip-level yang akurat.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <h3>Teknisi Berpengalaman</h3>
+        <p>Menangani berbagai kasus kerusakan iPhone dan MacBook dari yang ringan hingga kompleks.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <h3>Antar-Jemput Tersedia</h3>
+        <p>Tidak sempat keluar rumah? Kami bisa jemput perangkatmu dan antar kembali setelah selesai.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <h3>Buka Setiap Hari</h3>
+        <p>Senin sampai Minggu, 09.00 hingga 23.00 WIB. iPhone rusak di malam hari pun bisa langsung chat.</p>
+      </div>
+    </div>
+
+    <div class="guarantee-box">
+      <div class="guarantee-icon">🛡️</div>
+      <div>
+        <h3>Garansi Service 30 Hari</h3>
+        <p>Setiap service yang kami lakukan dijamin selama 30 hari. Kalau ada masalah yang sama dalam masa garansi, kami perbaiki tanpa biaya tambahan (tidak berlaku untuk human error).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Siap Benerin sekarang?</h2>
+    <p>Chat kami lewat WhatsApp — ceritakan masalahnya, kami bantu diagnosa dulu secara gratis.</p>
+    <a href="https://wa.me/6285121575937?text=Halo%20Benerin%2C%20saya%20ingin%20tanya%20soal%20servis%20iPhone%2FMacBook" class="btn-primary" style="display:inline-flex;">
+      <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.855L.057 23.522a.5.5 0 0 0 .609.627l5.823-1.527A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.944 9.944 0 0 1-5.072-1.387l-.364-.215-3.77.989 1.006-3.668-.236-.376A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Chat WhatsApp Sekarang
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontak">
+  <div class="container">
+    <p class="section-label centered">Lokasi & Kontak</p>
+    <h2 class="section-title centered">Temukan kami di Pekanbaru</h2>
+
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <div class="contact-icon" style="background:rgba(37,211,102,0.15);">📞</div>
+        <div>
+          <h4>WhatsApp</h4>
+          <a href="https://wa.me/6285121575937">0851-2157-5937</a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon" style="background:rgba(37,99,235,0.15);">📍</div>
+        <div>
+          <h4>Alamat</h4>
+          <a href="https://maps.google.com/?q=Jl.+Balai+Pernikahan+No.70,+Limbungan+Baru,+Rumbai+Pesisir,+Pekanbaru" target="_blank">
+            Jl. Balai Pernikahan No.70,<br>Limbungan Baru, Rumbai Pesisir,<br>Pekanbaru, Riau 28266
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon" style="background:rgba(234,179,8,0.15);">🕐</div>
+        <div>
+          <h4>Jam Operasional</h4>
+          <p>Senin – Minggu<br>09.00 – 23.00 WIB</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Google Maps Embed -->
+    <div style="margin-top:1.5rem; border-radius:14px; overflow:hidden; border:1px solid #1e2d45;">
+      <iframe
+        src="https://maps.google.com/maps?q=Jl.+Balai+Pernikahan+No.70,+Limbungan+Baru,+Kec.+Rumbai+Pesisir,+Kota+Pekanbaru,+Riau+28266&output=embed"
+        width="100%" height="300" style="border:0; display:block;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Benerin</strong> · Spesialis Servis iPhone & MacBook Pekanbaru</p>
+  <p style="margin-top:0.4rem;">Jl. Balai Pernikahan No.70, Rumbai Pesisir · 0851-2157-5937</p>
+</footer>
+
+<!-- FLOATING WA BUTTON -->
+<a href="https://wa.me/6285121575937?text=Halo%20Benerin%2C%20saya%20ingin%20tanya%20soal%20servis%20iPhone%2FMacBook" class="wa-float" title="Chat WhatsApp Benerin" aria-label="Chat WhatsApp">
+  <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.855L.057 23.522a.5.5 0 0 0 .609.627l5.823-1.527A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.944 9.944 0 0 1-5.072-1.387l-.364-.215-3.77.989 1.006-3.668-.236-.376A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+</body>
+</html>
